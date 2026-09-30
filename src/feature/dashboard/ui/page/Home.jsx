@@ -23,12 +23,10 @@ const Home = () => {
                 transition={{ duration: 0.5 }}
                 className="relative h-screen text-white overflow-hidden"
                 style={{
-                    backgroundImage:
-                        "url('https://www.image2url.com/r2/default/images/1777375444768-148c14ed-36dd-4b7c-b8b8-e07276dc38c9.jpeg')",
+                    backgroundImage: "url('/hero-bg.webp')",
                     backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat",
                     backgroundPosition: "center 30%",
+                    backgroundRepeat: "no-repeat",
                 }}
             >
                 <Navbar />
