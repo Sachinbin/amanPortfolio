@@ -40,8 +40,10 @@ const About = () => {
             className="relative w-60 h-60 rounded-full border-8 border-gray-700 flex items-center justify-center"
           >
             <img
-              src="/about2.png"
+              src="/about2.webp"
               alt="photographer"
+              loading="eager"
+              decoding="async"
               className="w-48 h-48 object-cover rounded-full"
             />
           </motion.div>
@@ -88,15 +90,15 @@ const About = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            "/Form 1.jpg",
-            "/leading line 1.jpg",
-            "/pattern 4.jpg",
-            "/Reflection 4.jpg",
-            "/Rule of third 1.jpg",
-            "/Symmetry 1.jpg",
-            "/Unusual angle 1.jpg",
-            "/Contrasting Colour .jpg",
-            "/Frame in frame 4.jpg",
+            "/Form 1.webp",
+            "/leading line 1.webp",
+            "/pattern 4.webp",
+            "/Reflection 4.webp",
+            "/Rule of third 1.webp",
+            "/Symmetry 1.webp",
+            "/Unusual angle 1.webp",
+            "/Contrasting Colour .webp",
+            "/Frame in frame 4.webp",
           ].map((img, index) => (
             <motion.div
               key={index}

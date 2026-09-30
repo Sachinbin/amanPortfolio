@@ -14,7 +14,6 @@ const CategoryPage = () => {
         () => categories.find((elem) => elem.id === Number(id)),
         [id]
     );
-    console.log(res.images[0])
 
     const imageGrid = useMemo(
         () =>
@@ -34,8 +33,8 @@ const CategoryPage = () => {
         <div className="min-h-screen bg-black text-white px-10 lg:px-20 py-16">
             <h1
             onClick={()=>navigate("/")}
-            className="hover:text-white/60 mb-7 cursor-pointer" 
-            ><i class="fa-solid fa-arrow-left"></i> Back to Home Page</h1>
+            className="hover:text-white/60 mb-7 cursor-pointer flex items-center gap-2" 
+            ><i className="fa-solid fa-arrow-left"></i> Back to Home Page</h1>
             {/* Heading */}
             <div className="mb-12">
                 <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight">
