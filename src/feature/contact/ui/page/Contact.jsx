@@ -101,12 +101,27 @@ const Contact = () => {
           >
             <div>
               <h3 className="text-xl font-semibold text-white">Email</h3>
-              <p>amangsaroj987@gmail.com</p>
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=amangsaroj987@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white transition hover:border-[#B6FF3B] hover:bg-[#B6FF3B] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6FF3B] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                amangsaroj987@gmail.com
+              </a>
             </div>
 
             <div>
-              <h3 className="text-xl font-semibold text-white">Phone</h3>
-              <p>+91 8928897935</p>
+              <h3 className="text-xl font-semibold text-white">Phone / WhatsApp</h3>
+              <a
+                href="https://wa.me/918928897935"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white transition hover:border-[#B6FF3B] hover:bg-[#B6FF3B] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6FF3B] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                aria-label="Chat on WhatsApp at +91 8928897935"
+              >
+                +91 8928897935
+              </a>
             </div>
 
             <div>
