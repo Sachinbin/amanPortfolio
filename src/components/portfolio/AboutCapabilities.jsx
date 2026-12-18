@@ -1,5 +1,6 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion'
 import { bio, portraitImage, services, subjects } from '../../data/portfolioData.js'
+import {heroImage} from '../../data/portfolioData.js'
 
 function AboutCapabilities() {
   const shouldReduceMotion = useReducedMotion()
@@ -26,7 +27,7 @@ function AboutCapabilities() {
           <h2 id="about-heading">Behind<br />the lens</h2>
           <Motion.img
             className="about-portrait"
-            src={portraitImage}
+            src={heroImage}
             alt="Aman G Saroj"
             loading="lazy"
             whileHover={shouldReduceMotion ? {} : { scale: 1.04, rotate: 1 }}
