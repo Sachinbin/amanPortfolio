@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion as Motion, useAnimationControls, useReducedMotion } from 'framer-motion'
-import { heroImage } from '../../data/portfolioData.js'
+import { portraitImage } from '../../data/portfolioData.js'
 
 const FIRST_NAME = 'AMAN'
 const LAST_NAME = 'SAROJ'
@@ -18,18 +18,6 @@ const wordVariants = {
     transition: {
       duration: NAME_REVEAL_DURATION,
       ease: [0.22, 1, 0.36, 1],
-    },
-  },
-}
-
-const photoVariants = {
-  hidden: { opacity: 0, scale: 0.5 },
-  revealed: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      opacity: { duration: 0.5, ease: 'easeOut' },
-      scale: { type: 'spring', stiffness: 140, damping: 20 },
     },
   },
 }
@@ -52,6 +40,7 @@ function HeaderHero() {
   const shouldReduceMotion = useReducedMotion()
   const firstNameControls = useAnimationControls()
   const lastNameControls = useAnimationControls()
+  const letterControls = useAnimationControls()
   const photoControls = useAnimationControls()
   const photoRef = useRef(null)
   const namesRevealed = useRef(false)
@@ -118,9 +107,38 @@ function HeaderHero() {
 
       if (cancelled) return
 
-      await photoControls.start(shouldReduceMotion
-        ? { opacity: 1, scale: 1, transition: { duration: 0.01 } }
-        : 'revealed')
+      await letterControls.start({
+        opacity: 1,
+        scale: 1,
+        transition: shouldReduceMotion
+          ? { duration: 0.01 }
+          : {
+              opacity: { duration: 0.35, ease: 'easeOut' },
+              scale: { type: 'spring', stiffness: 180, damping: 18 },
+            },
+      })
+
+      if (cancelled) return
+
+      await letterControls.start({
+        opacity: 0,
+        rotateY: -90,
+        transition: {
+          duration: shouldReduceMotion ? 0.01 : 0.45,
+          ease: [0.45, 0, 0.55, 1],
+        },
+      })
+
+      if (cancelled) return
+
+      await photoControls.start({
+        opacity: 1,
+        rotateY: 0,
+        transition: {
+          duration: shouldReduceMotion ? 0.01 : 0.45,
+          ease: [0.22, 1, 0.36, 1],
+        },
+      })
     }
 
     playSequence()
@@ -129,11 +147,13 @@ function HeaderHero() {
       cancelled = true
       firstNameControls.stop()
       lastNameControls.stop()
+      letterControls.stop()
       photoControls.stop()
     }
   }, [
     firstNameControls,
     lastNameControls,
+    letterControls,
     photoControls,
     photoHeight,
     shouldReduceMotion,
@@ -175,13 +195,20 @@ function HeaderHero() {
             />
             <span className="hero-photo-position">
               <Motion.span
+                className="hero-g-letter"
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.5, rotateY: 0 }}
+                animate={letterControls}
+              >
+                G
+              </Motion.span>
+              <Motion.span
                 ref={photoRef}
                 className="hero-image-frame"
-                variants={photoVariants}
-                initial={shouldReduceMotion ? false : 'hidden'}
+                initial={{ opacity: 0, rotateY: -90 }}
                 animate={photoControls}
               >
-                <img src={heroImage} alt="Portrait of Aman G Saroj" />
+                <img src={portraitImage} alt="Portrait of Aman G Saroj" />
               </Motion.span>
             </span>
             <AnimatedNameWord

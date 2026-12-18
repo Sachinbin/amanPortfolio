@@ -1,5 +1,5 @@
-export const heroImage = '/hero-bg.webp'
-export const portraitImage = '/about2.webp'
+export const heroImage = '/about2.webp'
+export const portraitImage = '/hero-bg.webp'
 
 export const projects = [
   {
